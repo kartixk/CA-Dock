@@ -6,7 +6,7 @@ import { useForm } from "react-hook-form";
 import { z } from "zod";
 import { AuthCard } from "@/components/auth/auth-card";
 import { Button, buttonVariants } from "@/components/ui/button";
-import { Field, Input } from "@/components/ui/input";
+import { Field, Input, PasswordInput } from "@/components/ui/input";
 import { api, messageOf, type Profile } from "@/lib/api";
 import { cn } from "@/lib/cn";
 import { homeFor } from "@/lib/roles";
@@ -50,12 +50,7 @@ export function LoginForm() {
         </Field>
         <Field label="Password" error={errors.password?.message}>
           {(control) => (
-            <Input
-              {...control}
-              {...register("password")}
-              type="password"
-              autoComplete="current-password"
-            />
+            <PasswordInput {...control} {...register("password")} autoComplete="current-password" />
           )}
         </Field>
         <Button type="submit" disabled={isSubmitting}>

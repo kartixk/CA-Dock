@@ -7,7 +7,7 @@ import { useForm } from "react-hook-form";
 import { z } from "zod";
 import { AuthCard } from "@/components/auth/auth-card";
 import { Button, buttonVariants } from "@/components/ui/button";
-import { Field, Input } from "@/components/ui/input";
+import { Field, PasswordInput } from "@/components/ui/input";
 import { ErrorState, LoadingState } from "@/components/ui/states";
 import { api, ApiError, messageOf } from "@/lib/api";
 import { cn } from "@/lib/cn";
@@ -99,10 +99,9 @@ export function ResetForm({ token }: { token: string }) {
       <form onSubmit={submit} noValidate className="flex flex-col gap-4">
         <Field label="New password" error={errors.password?.message}>
           {(control) => (
-            <Input
+            <PasswordInput
               {...control}
               {...register("password")}
-              type="password"
               autoComplete="new-password"
               autoFocus
             />
@@ -110,12 +109,7 @@ export function ResetForm({ token }: { token: string }) {
         </Field>
         <Field label="Repeat the password" error={errors.again?.message}>
           {(control) => (
-            <Input
-              {...control}
-              {...register("again")}
-              type="password"
-              autoComplete="new-password"
-            />
+            <PasswordInput {...control} {...register("again")} autoComplete="new-password" />
           )}
         </Field>
         <Button type="submit" disabled={isSubmitting}>

@@ -6,7 +6,7 @@ import { useForm } from "react-hook-form";
 import { z } from "zod";
 import { AuthCard } from "@/components/auth/auth-card";
 import { Button } from "@/components/ui/button";
-import { Field, Input } from "@/components/ui/input";
+import { Field, Input, PasswordInput } from "@/components/ui/input";
 import { ErrorState, LoadingState } from "@/components/ui/states";
 import { api, ApiError, messageOf, type Profile } from "@/lib/api";
 import { homeFor, ROLE_LABEL, type Role } from "@/lib/roles";
@@ -103,12 +103,7 @@ export function InviteForm({ token }: { token: string }) {
         </Field>
         <Field label="Create a password" error={errors.password?.message}>
           {(control) => (
-            <Input
-              {...control}
-              {...register("password")}
-              type="password"
-              autoComplete="new-password"
-            />
+            <PasswordInput {...control} {...register("password")} autoComplete="new-password" />
           )}
         </Field>
         <Button type="submit" disabled={isSubmitting}>
