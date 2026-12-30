@@ -216,6 +216,26 @@ export function Firms({
                       <Button variant="ghost" onClick={() => setEditing(f)}>
                         Edit
                       </Button>
+                      {f.status === "ACTIVE" && f.adminEmail && !f.adminInvited && (
+                        <ConfirmDialog
+                          trigger={<Button variant="ghost">Reset password</Button>}
+                          title={`Send a password reset email to ${f.adminEmail}?`}
+                          description="The admin gets a link that is valid for 1 hour and works once. Their current password keeps working until they choose a new one."
+                          confirmLabel="Send email"
+                          onConfirm={() =>
+                            void act(
+                              () =>
+                                api(
+                                  `/platform/firms/${f.id}/reset-password`,
+                                  "POST",
+                                  undefined,
+                                  csrf,
+                                ),
+                              `Reset email sent to ${f.adminEmail}`,
+                            )
+                          }
+                        />
+                      )}
                       {f.status === "ACTIVE" ? (
                         <ConfirmDialog
                           trigger={<Button variant="ghost">Suspend</Button>}

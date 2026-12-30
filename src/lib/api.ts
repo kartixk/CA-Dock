@@ -71,9 +71,14 @@ async function send<T>(
   body?: unknown,
   headers?: Record<string, string>,
 ): Promise<T> {
-  const signedOut = ["/auth/otp/", "/invites/", "/public/", "/platform/"].some((p) =>
-    path.startsWith(p),
-  );
+  const signedOut = [
+    "/auth/login",
+    "/auth/otp/",
+    "/auth/reset/",
+    "/invites/",
+    "/public/",
+    "/platform/",
+  ].some((p) => path.startsWith(p));
   try {
     const changes = !signedOut && method !== "GET";
     try {
