@@ -72,6 +72,7 @@ async function send<T>(
   headers?: Record<string, string>,
 ): Promise<T> {
   const signedOut = [
+    "/auth/forgot",
     "/auth/login",
     "/auth/otp/",
     "/auth/reset/",

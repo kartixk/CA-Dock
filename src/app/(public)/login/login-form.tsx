@@ -61,6 +61,9 @@ export function LoginForm() {
         <Button type="submit" disabled={isSubmitting}>
           {isSubmitting ? "Logging in..." : "Log in"}
         </Button>
+        <Link href="/forgot" className="self-start underline">
+          Forgot password?
+        </Link>
       </form>
       <div className="flex flex-col gap-2 border-t border-grey-85 pt-4">
         <p>New to CAdock?</p>

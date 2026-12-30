@@ -194,6 +194,24 @@ export function TeamView() {
                           <ConfirmDialog
                             trigger={
                               <Button variant="ghost" className="h-7">
+                                Reset password
+                              </Button>
+                            }
+                            title={`Send a password reset email to ${m.name}?`}
+                            description={`The link goes to ${m.email}, is valid for 1 hour and works once. Their current password keeps working until they choose a new one.`}
+                            confirmLabel="Send email"
+                            onConfirm={() =>
+                              void act(
+                                () => api(`/users/${m.id}/reset-password`, "POST"),
+                                `Reset email sent to ${m.email}`,
+                              )
+                            }
+                          />
+                        )}
+                        {m.status === "ACTIVE" && !self && (
+                          <ConfirmDialog
+                            trigger={
+                              <Button variant="ghost" className="h-7">
                                 Suspend
                               </Button>
                             }
