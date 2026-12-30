@@ -21,7 +21,6 @@ function Shell({ children }: { children: React.ReactNode }) {
     <div className="flex min-h-screen">
       <Sidebar
         firmName={me.firmName}
-        userName={me.name}
         role={me.role}
         unreadChat={unread}
         className="max-md:hidden"
@@ -33,7 +32,6 @@ function Shell({ children }: { children: React.ReactNode }) {
           nav={
             <Sidebar
               firmName={me.firmName}
-              userName={me.name}
               role={me.role}
               unreadChat={unread}
               className="h-full w-full border-r-0"

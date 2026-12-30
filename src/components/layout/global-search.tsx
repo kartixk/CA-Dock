@@ -1,6 +1,7 @@
 "use client";
 
 import { useQuery } from "@tanstack/react-query";
+import { Search } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Input } from "@/components/ui/input";
@@ -84,6 +85,20 @@ export function GlobalSearch() {
 
   return (
     <div className="relative w-full max-w-md">
+      <Search
+        aria-hidden
+        size={16}
+        strokeWidth={1.5}
+        className="pointer-events-none absolute top-1/2 left-2.5 -translate-y-1/2 text-grey-50"
+      />
+      {!text && !open && (
+        <kbd
+          aria-hidden
+          className="pointer-events-none absolute top-1/2 right-2 -translate-y-1/2 rounded border border-grey-85 px-1.5 font-mono text-[11px] leading-4 text-grey-50 max-sm:hidden"
+        >
+          /
+        </kbd>
+      )}
       <Input
         ref={box}
         type="search"
@@ -93,7 +108,7 @@ export function GlobalSearch() {
         aria-label="Search"
         aria-keyshortcuts="/"
         placeholder="Search clients, PAN, projects..."
-        className="h-8"
+        className="h-8 pr-8 pl-8 [&::-webkit-search-cancel-button]:appearance-none"
         value={text}
         onFocus={() => setOpen(true)}
         onBlur={() => setTimeout(() => setOpen(false), 150)}

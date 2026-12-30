@@ -9,7 +9,7 @@ import { Button } from "@/components/ui/button";
 import { Menu, MenuContent, MenuItem, MenuTrigger } from "@/components/ui/menu";
 import { useToast } from "@/components/ui/toast";
 import { api, messageOf } from "@/lib/api";
-import type { Role } from "@/lib/roles";
+import { ROLE_LABEL, type Role } from "@/lib/roles";
 import { MAIN_NAV, OWNER_NAV } from "./nav";
 
 const EXTRA: Record<string, string> = {
@@ -96,19 +96,19 @@ export function TopBar({
           )}
         </>
       )}
-      <p aria-hidden className="min-w-0 truncate text-title">
+      <p aria-hidden className="min-w-0 truncate text-title max-sm:hidden">
         {titleOf(pathname)}
       </p>
       <div className="ml-auto flex items-center gap-2">
-        <div className="w-64 max-lg:w-48 max-sm:w-32">
+        <div className="w-72 max-lg:w-52 max-sm:w-36">
           <GlobalSearch />
         </div>
         {role !== "STAFF" && (
           <Menu>
             <MenuTrigger asChild>
-              <Button variant="secondary" className="h-8">
+              <Button className="h-8" aria-label="New">
                 <Plus size={16} strokeWidth={1.5} />
-                New
+                <span className="max-sm:hidden">New</span>
               </Button>
             </MenuTrigger>
             <MenuContent>
@@ -118,14 +118,29 @@ export function TopBar({
           </Menu>
         )}
         <NotificationBell />
+        <span aria-hidden className="mx-1 h-5 w-px bg-grey-85" />
         <Menu>
           <MenuTrigger asChild>
-            <Button variant="ghost" className="h-8">
-              {userName}
-              <ChevronDown size={16} strokeWidth={1.5} />
-            </Button>
+            <button
+              type="button"
+              aria-label={`Account menu, ${userName}`}
+              className="flex h-8 items-center gap-2 rounded px-1 hover:bg-grey-95 focus-visible:outline-2 focus-visible:outline-ink"
+            >
+              <span
+                aria-hidden
+                className="flex size-6 items-center justify-center rounded border border-ink font-mono text-xs"
+              >
+                {userName.trim().charAt(0).toUpperCase()}
+              </span>
+              <span className="max-w-32 truncate max-sm:hidden">{userName}</span>
+              <ChevronDown size={16} strokeWidth={1.5} className="text-grey-50 max-sm:hidden" />
+            </button>
           </MenuTrigger>
           <MenuContent>
+            <div className="border-b border-grey-85 px-3 py-2">
+              <p className="truncate font-semibold">{userName}</p>
+              <p className="text-xs text-grey-50">{ROLE_LABEL[role]}</p>
+            </div>
             <MenuItem onSelect={() => router.push("/app/profile")}>Profile</MenuItem>
             <MenuItem onSelect={logout}>Log out</MenuItem>
           </MenuContent>

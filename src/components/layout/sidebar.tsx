@@ -3,18 +3,16 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { cn } from "@/lib/cn";
-import { ROLE_LABEL, type Role } from "@/lib/roles";
+import type { Role } from "@/lib/roles";
 import { MAIN_NAV, OWNER_NAV, type NavItem } from "./nav";
 
 export function Sidebar({
   firmName,
-  userName,
   role,
   unreadChat = 0,
   className,
 }: {
   firmName: string;
-  userName: string;
   role: Role;
   unreadChat?: number;
   className?: string;
@@ -53,11 +51,8 @@ export function Sidebar({
         className,
       )}
     >
-      <div className="flex h-12 shrink-0 items-center gap-2 border-b border-grey-85 px-3">
-        <p className="max-w-[55%] shrink-0 truncate font-semibold">{firmName}</p>
-        <p className="min-w-0 truncate text-xs text-grey-50">
-          {userName}, {ROLE_LABEL[role]}
-        </p>
+      <div className="flex h-12 shrink-0 items-center border-b border-grey-85 px-3">
+        <p className="min-w-0 truncate font-semibold">{firmName}</p>
       </div>
       <p className="px-3 pt-3 text-label font-semibold tracking-wider text-grey-50 uppercase">
         Main

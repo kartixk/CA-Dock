@@ -49,7 +49,7 @@ export function NotificationBell() {
       <PopoverTrigger asChild>
         <Button
           variant="ghost"
-          className="relative h-8 px-2"
+          className="relative size-8 justify-center px-0"
           aria-label={`Notifications, ${unread} unread`}
         >
           <Bell size={16} strokeWidth={1.5} />
